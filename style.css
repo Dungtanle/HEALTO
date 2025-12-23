@@ -1,0 +1,182 @@
+:root {
+    --primary-pastel: #78e08f;
+    --primary-light: #b8e994;
+    --primary-dark: #38ada9;
+    --text-color: #3d3d3d;
+    --bg-color: #f7fbf7;
+    --white: #ffffff;
+    --gray: #ccc;
+    --border-radius: 12px;
+}
+
+body { font-family: 'Nunito', sans-serif; background-color: var(--bg-color); color: var(--text-color); margin: 0; padding: 0; }
+.container { max-width: 800px; margin: 0 auto; padding: 20px; min-height: 80vh; }
+
+/* Header */
+header { background: var(--white); padding: 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+.logo { font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 15px; }
+.progress-container { display: flex; justify-content: center; align-items: center; max-width: 400px; margin: 0 auto; }
+.progress-step { width: 35px; height: 35px; background: #eee; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #999; transition: 0.3s; }
+.progress-step.active { background: var(--primary-pastel); color: var(--white); box-shadow: 0 0 10px var(--primary-light); }
+.progress-line { width: 40px; height: 4px; background: #eee; margin: 0 5px; }
+
+/* Content */
+.step-content { background: var(--white); padding: 30px; border-radius: var(--border-radius); box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-top: 20px; animation: fadeIn 0.5s ease; }
+.hidden { display: none !important; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.step-title { color: var(--primary-dark); margin-bottom: 5px; }
+.step-desc { color: #777; margin-bottom: 25px; }
+
+/* --- GOAL OPTIONS (Mục tiêu) --- */
+.section-title { font-weight: 700; font-size: 1.1rem; color: var(--primary-dark); border-left: 4px solid var(--primary-pastel); padding-left: 10px; margin-bottom: 15px; }
+
+.goal-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.goal-card {
+    border: 2px solid #eee;
+    border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.goal-card:hover { background: #fafffa; border-color: var(--primary-pastel); }
+.goal-card.selected { border-color: var(--primary-dark); background: #f0fffa; box-shadow: 0 0 0 3px var(--primary-light); }
+
+.goal-icon { font-size: 1.8rem; }
+.goal-info h4 { margin: 0; font-size: 0.95rem; color: var(--text-color); }
+.goal-info span { font-size: 0.8rem; color: #777; }
+
+/* Tray Cards */
+.tray-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.tray-card { border: 2px solid #eee; border-radius: var(--border-radius); padding: 20px; text-align: center; cursor: pointer; transition: 0.3s; }
+.tray-card:hover { border-color: var(--primary-pastel); transform: translateY(-5px); background-color: #fafffa; }
+.tray-icon { font-size: 3rem; margin-bottom: 10px; }
+.price-tag { display: inline-block; background: var(--primary-light); color: var(--primary-dark); padding: 5px 15px; border-radius: 20px; font-weight: bold; margin-top: 10px; }
+
+/* --- COMBO SUGGESTIONS --- */
+.combo-section-title { font-size: 1rem; color: var(--primary-dark); margin-bottom: 10px; }
+.combo-grid { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 15px; margin-bottom: 25px; }
+.combo-card { min-width: 220px; background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 15px; cursor: pointer; transition: 0.3s; position: relative; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.combo-card:hover { border-color: var(--primary-pastel); transform: translateY(-3px); }
+.combo-card.recommended-combo { border: 2px solid var(--primary-pastel); background: #fafffa; }
+.best-match-badge { position: absolute; top: -10px; right: 10px; background: var(--primary-dark); color: white; font-size: 0.7rem; padding: 4px 8px; border-radius: 20px; font-weight: bold; }
+.combo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.combo-header h4 { margin: 0; font-size: 0.95rem; }
+.combo-cal { font-size: 0.8rem; font-weight: bold; color: #888; }
+.combo-desc { font-size: 0.85rem; color: #666; margin-bottom: 15px; line-height: 1.4; }
+.btn-apply-combo { width: 100%; padding: 8px; background: #eee; border: none; border-radius: 6px; color: #555; font-weight: 600; cursor: pointer; transition: 0.2s; }
+.combo-card:hover .btn-apply-combo { background: var(--primary-pastel); color: white; }
+
+/* --- Food Grid --- */
+.food-category-title { margin-top: 25px; margin-bottom: 10px; border-left: 5px solid var(--primary-pastel); padding-left: 10px; font-size: 1.1rem; color: var(--text-color); }
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; align-items: start; }
+.food-item { background: #fff; border: 1px solid #eee; border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.3s ease; position: relative; display: flex; flex-direction: column; height: auto; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.food-item:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.food-item.selected { border: 2px solid var(--primary-dark); box-shadow: 0 0 0 4px var(--primary-light); background-color: #fafffa; }
+.food-item img { width: 100%; height: 120px; object-fit: cover; }
+
+/* Food Info */
+.food-info-container { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+.food-head-row { display: flex; justify-content: space-between; align-items: start; }
+.food-name { margin: 0; font-weight: 700; font-size: 0.95rem; color: var(--text-color); line-height: 1.3; flex: 1; }
+.food-nutri { margin: 0; font-size: 0.8rem; color: #888; font-weight: 500; }
+.base-price { font-size: 0.75rem; padding: 2px 8px; border-radius: 12px; font-weight: 700; white-space: nowrap; margin-left: 5px; }
+.badge-price { background-color: #fff0e6; color: #ff6b6b; border: 1px solid #ffccbc; }
+
+/* Recommend Badge */
+.recommend-badge { position: absolute; top: 10px; left: 10px; background-color: var(--primary-pastel); color: white; font-size: 0.75rem; font-weight: bold; padding: 4px 8px; border-radius: 4px; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.2); animation: popIn 0.3s ease; }
+@keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+.food-item.recommended-item { border: 2px solid var(--primary-pastel); background-color: #f7fff7; }
+.food-item.recommended-item.selected { border-color: var(--primary-dark); box-shadow: 0 0 0 4px var(--primary-light); }
+
+/* Extras */
+.extras-container { background: #eefbf3; padding: 10px; border-top: 1px dashed #a5d6a7; animation: slideDown 0.3s ease-out; }
+.hidden-extras { display: none; }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+.extra-option { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-bottom: 8px; cursor: pointer; font-size: 0.9rem; padding: 4px 0; }
+.extra-left { display: flex; align-items: center; gap: 8px; flex: 1; }
+.extra-option input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary-dark); cursor: pointer; margin: 0; }
+
+/* Footer Step 2 */
+.step-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; padding-top: 20px; border-top: 2px solid #f0f0f0; }
+.live-total-container { font-size: 1.2rem; font-weight: 700; color: var(--text-color); }
+#live-total-price { color: #ff6b6b; font-size: 1.5rem; font-weight: 800; transition: transform 0.2s ease; display: inline-block; }
+
+/* Form & Summary */
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+.form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; outline: none; box-sizing: border-box; }
+.form-group input:focus { border-color: var(--primary-pastel); }
+.order-summary { background: #f1f8f1; padding: 15px; border-radius: 8px; margin-top: 20px; }
+.summary-item { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.summary-item.main-tray { border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 10px; }
+.summary-item.extra-item { color: #666; font-size: 0.9rem; font-style: italic; }
+.summary-item.highlight-goal { background: white; padding: 8px; border-radius: 6px; border: 1px dashed var(--primary-dark); color: var(--primary-dark); margin-bottom: 10px; }
+
+/* Modal & Buttons */
+.nav-buttons { display: flex; gap: 10px; }
+.btn-primary, .btn-secondary { padding: 12px 25px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: 0.3s; }
+.btn-primary { background: var(--primary-pastel); color: white; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: #eee; color: #555; }
+.btn-secondary:hover { background: #ddd; }
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 400px; text-align: center; position: relative; animation: zoomIn 0.3s; }
+@keyframes zoomIn { from {transform: scale(0.8);} to {transform: scale(1);} }
+.close-modal { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; }
+.small-btn { margin-top: 15px; padding: 8px 20px; }
+.text-center { text-align: center; }
+.success-icon { font-size: 4rem; margin-bottom: 10px; }
+
+@media (max-width: 600px) { .step-footer { flex-direction: column; gap: 15px; } .nav-buttons { width: 100%; justify-content: space-between; } .nav-buttons button { flex: 1; } }
+/* --- GÓI MUA (PLAN SELECTION) --- */
+.plan-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.plan-card {
+    border: 2px solid #eee;
+    border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    position: relative;
+    background: #fff;
+    transition: 0.2s;
+}
+
+.plan-card:hover {
+    border-color: var(--primary-pastel);
+    background: #fafffa;
+}
+
+.plan-card.selected {
+    border-color: var(--primary-dark);
+    background: #f0fffa;
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.plan-info h4 { margin: 0; font-size: 1rem; color: var(--text-color); }
+.plan-info span { font-size: 0.85rem; color: #777; }
+
+/* Tag "Phổ biến nhất" */
+.plan-tag {
+    position: absolute;
+    top: -10px; right: 10px;
+    background: #ff6b6b;
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: bold;
+}
